@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>turna: change one package, see who follows</title>
+  <meta name="description" content="turna shows the state of many git repositories at once and which ones a package change reaches, in release order.">
+  <meta name="theme-color" content="#bfd8e4">
+  <link rel="canonical" href="https://yenilikci.github.io/turna/">
+  <meta property="og:title" content="turna: change one package, see who follows">
+  <meta property="og:description" content="The state of all your git repositories at once, and which ones a package change reaches, in release order.">
+  <meta property="og:image" content="https://yenilikci.github.io/turna/flock.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://yenilikci.github.io/turna/">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#top">turna</a>
+    <nav aria-label="Project">
+      <a href="https://github.com/yenilikci/turna">GitHub</a>
+      <a href="https://crates.io/crates/turna">crates.io</a>
+      <a href="#install">Install</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="sky">
+      <svg class="land" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#a9c6d4" d="M0 214l120-52 90 26 150-96 84 40 60-22 190 92 130-40 116 34 170-124 70 34 60-26 200 118v202H0z"/>
+        <path fill="#dbe8ec" d="M360 92l84 40-34 6-26-12-30 22-38-14zM1110 72l70 34-26 10-22-14-34 24-36-16z"/>
+        <path fill="#7fa3b1" d="M0 262l210-44 240 34 260-42 270 46 230-38 230 40v142H0z"/>
+        <path fill="#e9b83f" d="M0 296l340-22 420 16 380-18 300 20v108H0z"/>
+        <path fill="#d9a52f" d="M0 326l640-34-400 108H0zM760 290l-170 110h130zM800 290l60 110h150zM880 288l560 74v-26zM1010 284l430 26v-10z"/>
+      </svg>
+      <div class="intro">
+        <h1>Change one package, see who follows</h1>
+        <p>turna looks at all the git repositories in a folder. It shows the state of each one, and which of them a package change reaches, in release order.</p>
+        <div class="command"><code>cargo install --locked turna</code><button type="button" data-copy="cargo install --locked turna">Copy</button></div>
+      </div>
+      <div class="flock" id="flock" role="group" aria-label="Pick a package that changes">
+        <p class="hint" id="hint" hidden>Pick another crane to lead. <button id="pause" type="button">Pause</button></p>
+      </div>
+    </section>
+
+    <section class="reach">
+      <h2 id="summary" aria-live="polite">tokens moves four packages and two apps</h2>
+      <pre tabindex="0" aria-label="What turna impact prints"><code><span class="typed" id="typed">turna impact tokens</span>
+<span id="output">@acme/tokens 1.4.0 is in tokens
+
+Depend on it, in release order. One step can go out together:
+  1.  @acme/charts 1.2.0  charts
+      @acme/ui 1.8.0      ui
+  2.  @acme/form 1.3.1    form
+      @acme/table 1.0.4   table
+
+Only use it, so there is nothing to release:
+  app   .
+  site  .</span></code></pre>
+      <div class="notes">
+        <p><strong>In the air</strong> are the packages that need a release after this one. Birds side by side can go out together.</p>
+        <p><strong>In the field</strong> are your private apps. They use the package, but nobody waits for them.</p>
+        <p>turna also follows the way through other packages, so a change in tokens reaches form by way of ui.</p>
+      </div>
+    </section>
+
+    <section class="state">
+      <div>
+        <h2>Where did I stop?</h2>
+        <p>One line for each repository. Ask it something:</p>
+        <div class="questions" role="group" aria-label="Questions">
+          <button type="button" data-ask="files" aria-pressed="false">What did I not commit?</button>
+          <button type="button" data-ask="push" aria-pressed="true">What did I not push?</button>
+          <button type="button" data-ask="branch" aria-pressed="false">Where am I not on main?</button>
+          <button type="button" data-ask="fit" aria-pressed="false">What does not fit together?</button>
+        </div>
+      </div>
+      <pre id="status" data-ask="push" tabindex="0" aria-label="What turna status prints"><code><span class="typed">turna status</span>
+REPOSITORY  BRANCH     FILES      REMOTE       LAST COMMIT  VERSION
+app         main       clean      in sync      2026-12-18   -
+charts      main       clean      in sync      2026-10-14   1.2.0
+form        <mark class="branch">fix/focus</mark>  <mark class="files">1 changed</mark>  <mark class="push">1 to push</mark>    2026-12-24   1.3.1
+icons       main       clean      in sync      2026-11-30   1.1.2
+query       main       clean      in sync      2026-12-21   2.0.0
+site        <mark class="branch">launch</mark>     clean      <mark class="push">no upstream</mark>  2026-12-08   -
+table       main       clean      in sync      2026-12-02   1.0.4
+tokens      main       clean      <mark class="push">2 to push</mark>    2026-12-23   1.4.0
+ui          main       <mark class="files">3 changed</mark>  in sync      2026-12-23   1.8.0
+
+Ask for a version that is not the one in this folder:
+  <mark class="fit">app  .  @acme/query  ^1.0.0, here 2.0.0</mark></code></pre>
+    </section>
+
+    <section class="looks">
+      <div id="watcher" class="watcher" aria-hidden="true"></div>
+      <div>
+        <h2>It only looks</h2>
+        <p class="large">turna never changes a repository, and it never uses the network.</p>
+        <ul>
+          <li>Whether you are in sync comes from your last <code>git fetch</code>.</li>
+          <li>Dependencies come from <code>package.json</code> files, and <code>catalog:</code> versions from <code>pnpm-workspace.yaml</code>. Other repositories still get their git state.</li>
+          <li>If it cannot read something, it says so, shows the rest and exits with code 1.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <h2>Take it to your own folder</h2>
+      <div class="steps">
+        <p>You need git and Rust, which <a href="https://rustup.rs">rustup</a> installs. turna works on macOS and Linux. Nobody has tried it on Windows yet.</p>
+        <div class="command"><code>cargo install --locked turna</code><button type="button" data-copy="cargo install --locked turna">Copy</button></div>
+        <div class="command"><code>turna status ~/projects</code><button type="button" data-copy="turna status ~/projects">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="name">Turna is Turkish for crane. Cranes travel in a line, and the others follow the one in front.</p>
+    <nav aria-label="More">
+      <a href="https://github.com/yenilikci/turna#readme">Documentation</a>
+      <a href="https://github.com/yenilikci/turna/blob/main/CHANGELOG.md">Changes</a>
+      <a href="https://github.com/yenilikci/turna/security/advisories/new">Report a vulnerability</a>
+      <span>MIT or Apache-2.0</span>
+    </nav>
+  </footer>
+
+  <template id="flying">
+    <svg class="flying" viewBox="-132 -112 276 200" aria-hidden="true">
+      <g class="wing" style="--rest: .82"><path fill="#5f757f" d="M40-8L50-50 -14-46 -20-36 -12-4z"/><path fill="#22343d" d="M50-50L36-92 29-76 20-94 16-75 5-90 4-70 -9-80 -7-57 -14-46z"/></g>
+      <path fill="#14242d" d="M-34 1l-94 15 1 4 94-12zM-34 5l-88 18 1 3 88-13z"/>
+      <path fill="#8b9fa8" d="M-60 9L-22-13 24-16 48-8 30 8-8 16z"/>
+      <path fill="#c3d0d5" d="M-60 9L-8 3 48-8 30 8-8 16z"/>
+      <path fill="#14242d" d="M26-13L82-21 104-24 106-14 86-12 42-2z"/>
+      <path fill="#fff" d="M50-11L96-21 90-14 46-5z"/>
+      <path fill="#14242d" d="M97-26l14-1 5 9-17 5z"/>
+      <path fill="#cf2e2e" d="M98-28l13-1 3 5-15 1z"/>
+      <path fill="#7b6a45" d="M113-24l28 8-27 0z"/>
+      <g class="wing" style="--rest: 1"><path fill="#a7b7be" d="M28-10L40-58 -30-52 -36-40 -28-4z"/><path fill="#8b9fa8" d="M-28-4L-36-40 -30-52 4-55z"/><path fill="#14242d" d="M40-58L22-104 15-86 6-106 1-85 -10-101 -11-78 -24-90 -22-64 -30-52z"/></g>
+    </svg>
+  </template>
+  <template id="standing">
+    <svg class="standing" viewBox="-62 -176 132 180" aria-hidden="true">
+      <path fill="#14242d" d="M-7-72l5 0-2 71 9 2-15 0zM9-74l5 0 1 73 9 2-15 0z"/>
+      <path fill="#8b9fa8" d="M-50-58L-30-96 10-110 36-102 24-78 -12-64z"/>
+      <path fill="#c3d0d5" d="M-50-58L-6-84 36-102 24-78 -12-64z"/>
+      <path fill="#14242d" d="M-34-90L-6-84 -24-66 -46-38 -42-56 -56-46z"/>
+      <g class="neck">
+        <path fill="#14242d" d="M8-108L25-138 23-158 34-160 38-136 36-100z"/>
+        <path fill="#fff" d="M20-112L31-137 29-156 34-157 38-136 30-106z"/>
+        <g class="head"><path fill="#14242d" d="M21-156l5-11 13 0 4 8-11 7z"/><path fill="#cf2e2e" d="M25-169l12-1 3 6-15 0z"/><path fill="#7b6a45" d="M41-166l27 7-27 1z"/></g>
+      </g>
+    </svg>
+  </template>
+</body>
+</html>

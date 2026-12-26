@@ -1,0 +1,179 @@
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  src: url("fonts/sofia-sans-extra-condensed.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("fonts/sofia-sans.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-display: swap;
+}
+
+:root {
+  --sky: #bfd8e4;
+  --haze: #eef4f2;
+  --wheat: #e9b83f;
+  --ink: #14242d;
+  --crown: #cf2e2e;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--ink); }
+body {
+  margin: 0;
+  background: var(--wheat); color: var(--ink);
+  font: 400 1.1875rem/1.5 "Sofia Sans", "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, p, ul, pre { margin: 0; padding: 0; }
+h1, h2 {
+  font-family: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  font-weight: 850; line-height: .9; letter-spacing: -.012em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(4rem, 10.2vw, 10.5rem); max-width: 4.6em; }
+h2 { font-size: clamp(3rem, 6.8vw, 6.5rem); }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+a:hover { color: var(--crown); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+code { font-family: var(--mono); font-size: .86em; }
+
+header {
+  position: absolute; z-index: 3; inset: 0 0 auto;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem;
+  padding: 1.1rem var(--edge);
+}
+header a { text-decoration: none; font-weight: 600; }
+.brand { font: 850 2.1rem/1 "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; }
+
+/* The sky */
+.sky {
+  position: relative; overflow: hidden;
+  min-height: max(100svh, 46rem);
+  padding: 6rem var(--edge) 0;
+  background: linear-gradient(var(--sky), var(--haze) 72%);
+}
+.land { position: absolute; left: 0; bottom: 0; width: 100%; height: 44%; }
+.intro { position: relative; z-index: 2; width: min(100%, 47vw); pointer-events: none; }
+.intro > * { pointer-events: auto; }
+.intro p { max-width: 29rem; margin: 1.5rem 0 1.4rem; font-weight: 500; }
+.intro .command { max-width: 27rem; }
+
+.command { display: flex; background: var(--ink); color: #fff; }
+.command code { flex: 1; min-width: 0; padding: .8em 1.1em; overflow-x: auto; white-space: nowrap; }
+.command button { min-width: 5.5em; border: 0; background: var(--crown); color: #fff; font: 700 1rem "Sofia Sans", sans-serif; cursor: pointer; }
+.command button:hover { background: #a81f1f; }
+
+.flock { position: absolute; z-index: 1; inset: 0; }
+.hint { position: absolute; right: var(--edge); top: 63%; font-size: 1.25rem; font-weight: 700; }
+.hint button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline 2px; text-underline-offset: .18em; cursor: pointer; }
+.hint button:hover { color: var(--crown); }
+.is-paused .wing, .is-paused .head { animation-play-state: paused; }
+.bird {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0;
+  background: none; color: var(--ink); font: 700 1.125rem/1.2 "Sofia Sans", sans-serif;
+  transition: transform 1.5s cubic-bezier(.45, .05, .25, 1);
+}
+button.bird { cursor: pointer; outline: 0; }
+.bird svg { position: absolute; overflow: visible; transition: opacity .35s; }
+.flying { width: calc(11.5rem * var(--size)); left: calc(-5.6rem * var(--size)); top: calc(-4.6rem * var(--size)); }
+.standing { width: calc(6.2rem * var(--size)); left: calc(-3rem * var(--size)); bottom: 0; }
+.bird .label {
+  position: absolute; left: 0; transform: translateX(-50%);
+  padding: .1em .5em .15em; white-space: nowrap;
+}
+.is-flying .label { top: calc(2.6rem * var(--size)); }
+.is-flying .standing, .is-standing .flying { opacity: 0; pointer-events: none; }
+.is-standing .label { top: .35rem; }
+/* Before the first flight, everybody is outside of the picture. */
+.flock:not(.is-ready) :is(.bird, .bird *) { transition: none; }
+.is-leader .label { background: var(--crown); color: #fff; }
+button.bird:hover .label { background: var(--ink); color: #fff; }
+button.bird:focus-visible .label { outline: 3px solid var(--ink); outline-offset: 2px; background: #fff; color: var(--ink); }
+
+.wing { transform-origin: 0 -8px; transform: scaleY(var(--rest)); animation: flap 1.5s ease-in-out infinite alternate; animation-delay: var(--delay); }
+@keyframes flap { from { transform: scaleY(var(--rest)); } to { transform: scaleY(-.62); } }
+.neck { transform-origin: 22px -104px; transition: transform .8s; }
+.head { transform-origin: 28px -156px; transition: transform .8s; }
+.is-waiting .head { transform: rotate(-24deg); }
+.is-resting .neck { transform: rotate(118deg); }
+
+/* The field */
+section:not(.sky) { padding: 6.5rem var(--edge); }
+pre {
+  padding: 1.5rem 1.7rem 1.7rem; overflow-x: auto;
+  background: var(--ink); color: #dce7ea;
+  font: 400 .96875rem/1.6 var(--mono);
+}
+pre code { font: inherit; }
+.typed { color: #fff; font-weight: 700; }
+.typed::before { content: "$ "; color: var(--wheat); }
+
+.reach { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.5rem 4rem; }
+.reach h2 { grid-column: 1 / -1; max-width: 11em; min-height: 1.8em; }
+.reach pre { min-height: 24rem; }
+.notes p + p { margin-top: 1.2rem; }
+strong { font-weight: 800; }
+
+.state { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 2.5rem 4rem; align-items: end; background: var(--crown); color: #fff; }
+.state :focus-visible { outline-color: #fff; }
+.state p { margin: 1.4rem 0 1rem; }
+.questions { display: grid; gap: .4rem; }
+.questions button {
+  padding: .5em .8em; border: 0; text-align: left;
+  background: rgb(20 36 45 / .28); color: #fff;
+  font: 600 1.0625rem/1.4 "Sofia Sans", sans-serif; cursor: pointer;
+}
+.questions button:hover { background: rgb(20 36 45 / .55); }
+.questions button[aria-pressed="true"] { background: #fff; color: var(--ink); }
+mark { background: none; color: inherit; }
+[data-ask="files"] .files, [data-ask="push"] .push, [data-ask="branch"] .branch, [data-ask="fit"] .fit {
+  background: var(--wheat); color: var(--ink); font-weight: 700; box-shadow: 0 0 0 .2em var(--wheat);
+}
+
+.looks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem 4rem; align-items: end; background: linear-gradient(var(--sky), var(--haze) 78%, var(--wheat) 78%); }
+.watcher { position: relative; height: 27rem; }
+.watcher svg { position: absolute; left: 8%; bottom: 0; height: 100%; overflow: visible; }
+.watcher .head { animation: look 9s ease-in-out infinite; }
+@keyframes look { 0%, 40%, 100% { transform: rotate(0); } 50%, 65% { transform: rotate(-26deg); } 75%, 90% { transform: rotate(16deg); } }
+.large { margin: 1.2rem 0 1.6rem; max-width: 22em; font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.3; font-weight: 600; text-wrap: balance; }
+.looks ul { max-width: 40rem; padding-left: 1.1em; }
+.looks li + li { margin-top: .6rem; }
+
+.install { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 2rem 4rem; align-items: center; }
+.steps { max-width: 38rem; }
+.steps .command { margin-top: 1rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem 4rem; padding: 3rem var(--edge); background: var(--ink); color: #fff; }
+footer a:hover { color: var(--wheat); }
+footer :focus-visible { outline-color: #fff; }
+.name { max-width: 30rem; font-size: 1.375rem; line-height: 1.35; text-wrap: balance; }
+
+@media (max-width: 62rem) {
+  .sky { padding-top: 5.5rem; }
+  .intro { width: 100%; }
+  .flock { position: relative; height: 47rem; margin: 2rem calc(-1 * var(--edge)) 0; }
+  .hint { top: 0; right: auto; left: var(--edge); }
+  .land { height: 30rem; }
+  .reach, .state, .looks, .install { grid-template-columns: minmax(0, 1fr); }
+  .reach pre { min-height: 0; }
+  .looks { background: linear-gradient(var(--sky), var(--haze)); }
+  .watcher { height: 17rem; }
+  section:not(.sky) { padding-block: 4rem; }
+}
+@media (max-width: 34rem) {
+  pre { padding: 1.1rem; font-size: .75rem; }
+  .bird { font-size: 1rem; }
+  .command { flex-direction: column; }
+  .command button { padding: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bird, .bird svg, .neck, .head { transition: none; }
+  .wing, .watcher .head { animation: none; }
+  #pause { display: none; }
+}
