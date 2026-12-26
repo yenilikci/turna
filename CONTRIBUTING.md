@@ -16,7 +16,7 @@ Thanks for your interest in kervan.
 
    ```sh
    cargo fmt --all
-   scripts/check.sh   # the CI checks; it says what to install if a tool is missing
+   scripts/check.sh   # every check; it says what to install if a tool is missing
    ```
 
 4. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`. Mark a breaking change with `!`, for example `feat!: ...`.
@@ -39,12 +39,13 @@ One-time setup. Delete the checklists below once they are done.
 
 1. Bump `version` in `Cargo.toml` and run `cargo build` to update `Cargo.lock`.
 2. In `CHANGELOG.md`, move the `Unreleased` entries under a heading for the new version.
-3. Commit, merge to `main`, then tag that commit: `git tag v0.2.0 && git push origin v0.2.0`. The tag builds the binaries and creates the GitHub release.
+3. Commit, merge to `main`, then tag that commit: `git tag v0.2.0 && git push origin v0.2.0`.
+4. Create the GitHub release: `gh release create v0.2.0 --generate-notes`.
 
 ### Before the repository goes public
 
-- [ ] In Settings, turn on secret scanning, push protection, private vulnerability reporting, Dependabot alerts and Dependabot security updates. SECURITY.md and the issue forms link to the private reporting form.
-- [ ] Protect `main`: require pull requests and the CI checks.
+- [ ] In Settings, turn on secret scanning, push protection, private vulnerability reporting and Dependabot alerts. SECURITY.md and the issue forms link to the private reporting form.
+- [ ] Protect `main`: require pull requests.
 - [ ] Scan the history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks) (`gitleaks git`) and check it for personal data.
 - [ ] Check that commits use your GitHub `noreply` address: `git log --format='%ae%n%ce' | sort -u`.
 - [ ] Fill in `keywords` and `categories` in `Cargo.toml`.

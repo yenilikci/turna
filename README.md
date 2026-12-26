@@ -1,6 +1,5 @@
 # kervan
 
-[![CI](https://github.com/yenilikci/kervan/actions/workflows/ci.yml/badge.svg)](https://github.com/yenilikci/kervan/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
 Shows the state of many git repositories at once and which ones a package change reaches
@@ -64,7 +63,7 @@ Requires [rustup](https://rustup.rs). The toolchain version comes from `rust-too
 
 ```sh
 cargo fmt --all
-scripts/check.sh   # the CI checks; it says what to install if a tool is missing
+scripts/check.sh   # every check; it says what to install if a tool is missing
 ```
 
 On Windows, run the script from Git Bash. See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow.

@@ -2,7 +2,7 @@
 name = "kervan"
 version = "0.1.0"
 edition = "2024"
-# Oldest Rust this crate supports; CI checks it. 1.85 is the first with
+# Oldest Rust this crate supports; scripts/check.sh checks it. 1.85 is the first with
 # edition 2024. Raise it only when you need a newer feature: the resolver
 # picks dependency versions that support it.
 rust-version = "1.85"
@@ -40,7 +40,7 @@ allow_attributes_without_reason = "deny"
 # Noisy on small helpers; add #[must_use] where ignoring a result is a bug.
 must_use_candidate = "allow"
 
-# Smaller, faster binaries for the release archives.
+# A smaller, faster program.
 [profile.release]
 lto = true
 codegen-units = 1

@@ -1,8 +1,4 @@
 /target
-# Archives from scripts/package.sh
-/*.tar.gz
-/*.zip
-/*-v[0-9]*-*/
 
 # Secrets: never commit these.
 .env
