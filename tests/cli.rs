@@ -90,8 +90,8 @@ fn fleet() -> TempDir {
     root
 }
 
-fn kervan(args: &[&str], folder: &Path) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_kervan"))
+fn turna(args: &[&str], folder: &Path) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_turna"))
         .args(args)
         .arg(folder)
         .output()
@@ -117,7 +117,7 @@ fn status_shows_git_state_and_versions_that_do_not_fit() {
     let index = root.path().join("app/.git/index");
     let before = fs::read(&index).unwrap();
 
-    let output = kervan(&["status"], root.path());
+    let output = turna(&["status"], root.path());
     let lines = lines(&output);
 
     assert!(output.status.success(), "{output:?}");
@@ -163,20 +163,20 @@ fn pending_leaves_out_what_is_clean_and_in_sync() {
         &["commit", "-q", "--allow-empty", "-m", "second"],
     );
 
-    let shown = lines(&kervan(&["status", "--pending"], at));
+    let shown = lines(&turna(&["status", "--pending"], at));
     assert_eq!(shown.len(), 4, "{shown:?}");
     assert!(shown[1].starts_with("changed main 1 changed in sync "));
     assert!(shown[2].starts_with("local main clean no upstream "));
     assert!(shown[3].starts_with("unpushed main clean 1 to push "));
 
-    let done = kervan(&["status", "--pending"], &at.join("done"));
+    let done = turna(&["status", "--pending"], &at.join("done"));
     assert_eq!(lines(&done), ["Every repository is clean and in sync."]);
 }
 
 #[test]
 fn impact_orders_the_packages_that_a_change_reaches() {
     let root = fleet();
-    let output = kervan(&["impact", "ui"], root.path());
+    let output = turna(&["impact", "ui"], root.path());
     assert!(output.status.success(), "{output:?}");
     assert_eq!(
         lines(&output),
@@ -203,7 +203,7 @@ fn packages_that_depend_on_each_other_are_listed_without_an_order() {
         );
         repo(root.path(), name, &[("package.json", &manifest)]);
     }
-    let output = text(&kervan(&["impact", "core"], root.path()).stdout);
+    let output = text(&turna(&["impact", "core"], root.path()).stdout);
     assert!(output.contains("on each other"), "{output}");
     assert!(output.contains("a 1.0.0") && output.contains("b 1.0.0"));
 }
@@ -219,7 +219,7 @@ fn a_package_in_two_repositories_is_a_warning_if_something_uses_it() {
         &[("package.json", ui), ("x/package.json", unused)],
     );
     repo(root.path(), "z", &[("package.json", unused)]);
-    let output = kervan(&["status"], root.path());
+    let output = turna(&["status"], root.path());
     assert_eq!(
         text(&output.stderr),
         "warning: @a/ui is in several places, using the first: ui, ui-copy\n"
@@ -230,7 +230,7 @@ fn a_package_in_two_repositories_is_a_warning_if_something_uses_it() {
 fn a_manifest_that_is_not_json_is_a_warning() {
     let root = TempDir::new().unwrap();
     repo(root.path(), "x", &[("package.json", "{")]);
-    let output = kervan(&["status"], root.path());
+    let output = turna(&["status"], root.path());
     assert!(output.status.success());
     assert!(text(&output.stderr).contains("skipped x/package.json"));
     assert!(text(&output.stdout).contains("x "));
@@ -240,7 +240,7 @@ fn a_manifest_that_is_not_json_is_a_warning() {
 fn a_broken_repository_is_shown_and_fails_the_run() {
     let root = fleet();
     fs::create_dir_all(root.path().join("broken/.git")).unwrap();
-    let output = kervan(&["status"], root.path());
+    let output = turna(&["status"], root.path());
     assert_eq!(output.status.code(), Some(1));
     assert!(text(&output.stderr).contains("broken"));
     assert!(text(&output.stdout).contains("form"), "the rest is shown");
@@ -249,12 +249,12 @@ fn a_broken_repository_is_shown_and_fails_the_run() {
 #[test]
 fn errors_say_what_is_wrong() {
     let root = TempDir::new().unwrap();
-    let empty = kervan(&["status"], root.path());
+    let empty = turna(&["status"], root.path());
     assert_eq!(empty.status.code(), Some(1));
     assert!(text(&empty.stderr).contains("no git repository in"));
 
     repo(root.path(), "x", &[]);
-    let unknown = kervan(&["impact", "nope"], root.path());
+    let unknown = turna(&["impact", "nope"], root.path());
     assert_eq!(unknown.status.code(), Some(1));
     assert!(text(&unknown.stderr).contains("a package named nope"));
 }

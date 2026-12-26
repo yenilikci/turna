@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in kervan.
+Thanks for your interest in turna.
 
 ## Before you start
 

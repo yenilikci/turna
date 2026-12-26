@@ -1,5 +1,5 @@
 [package]
-name = "kervan"
+name = "turna"
 version = "0.1.0"
 edition = "2024"
 # Oldest Rust this crate supports; scripts/check.sh checks it. 1.85 is the first with
@@ -8,7 +8,7 @@ edition = "2024"
 rust-version = "1.85"
 description = "Shows the state of many git repositories at once and which ones a package change reaches"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/yenilikci/kervan"
+repository = "https://github.com/yenilikci/turna"
 readme = "README.md"
 # Up to 5 each; categories must be crates.io slugs: https://crates.io/category_slugs
 keywords = ["git", "npm", "monorepo", "dependencies", "cli"]

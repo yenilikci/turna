@@ -8,7 +8,7 @@ Until 1.0, only the latest release and the `main` branch receive security fixes.
 
 Please do not report security issues in public issues, discussions or pull requests.
 
-Report them privately through GitHub: open <https://github.com/yenilikci/kervan/security/advisories/new> and fill in the form. Include:
+Report them privately through GitHub: open <https://github.com/yenilikci/turna/security/advisories/new> and fill in the form. Include:
 
 - the version or commit you tested;
 - the steps, input or code that reproduce the problem;

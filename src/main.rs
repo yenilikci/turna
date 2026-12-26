@@ -82,7 +82,7 @@ fn run(command: Command) -> Result<ExitCode, Error> {
         Command::Impact { package, .. } => report::impact(&fleet, full_name(&fleet, &package)?),
     };
     match io::stdout().write_all(printable(&text).as_bytes()) {
-        // The reader has what it wanted, as in `kervan status | head`.
+        // The reader has what it wanted, as in `turna status | head`.
         Err(err) if err.kind() == io::ErrorKind::BrokenPipe => {}
         result => result?,
     }
