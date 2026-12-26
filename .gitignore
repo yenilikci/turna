@@ -1,0 +1,35 @@
+/target
+# Archives from scripts/package.sh
+/*.tar.gz
+/*.zip
+/*-v[0-9]*-*/
+
+# Secrets: never commit these.
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+id_rsa*
+id_ecdsa*
+id_ed25519*
+credentials*.json
+.cargo/credentials*
+.netrc
+*.token
+
+# Personal settings of AI tools. AGENTS.md and CLAUDE.md are shared.
+.claude/
+CLAUDE.local.md
+.mcp.json
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+*.log
