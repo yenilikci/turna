@@ -6,13 +6,12 @@ Shows the state of many git repositories at once and which ones a package change
 
 ## Install
 
-Works on macOS. The code should work on Linux and Windows too, but nobody has tried it there yet.
+Works on macOS and Linux. The code should work on Windows too, but nobody has tried it there yet.
 
-There is no release yet, so build it from source with [rustup](https://rustup.rs) and git:
+You need git and Rust ([rustup](https://rustup.rs) installs it):
 
 ```sh
-git clone https://github.com/yenilikci/turna
-cargo install --locked --path turna
+cargo install --locked turna
 ```
 
 ## Usage

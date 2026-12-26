@@ -41,6 +41,7 @@ One-time setup. Delete the checklists below once they are done.
 2. In `CHANGELOG.md`, move the `Unreleased` entries under a heading for the new version.
 3. Commit, merge to `main`, then tag that commit: `git tag v0.2.0 && git push origin v0.2.0`.
 4. Create the GitHub release: `gh release create v0.2.0 --generate-notes`.
+5. Publish to crates.io: `cargo publish --locked`. A published version cannot be changed or deleted.
 
 ### Before the repository goes public
 
@@ -48,4 +49,3 @@ One-time setup. Delete the checklists below once they are done.
 - [ ] Protect `main`: require pull requests.
 - [ ] Scan the history for secrets with [gitleaks](https://github.com/gitleaks/gitleaks) (`gitleaks git`) and check it for personal data.
 - [ ] Check that commits use your GitHub `noreply` address: `git log --format='%ae%n%ce' | sort -u`.
-- [ ] Fill in `keywords` and `categories` in `Cargo.toml`.

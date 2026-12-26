@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
 ### Added
 
 - `turna status`: git state and version of every repository, and the npm dependencies between them that do not fit. `--pending` lists only the repositories with changed files, or not in sync with their remote.
