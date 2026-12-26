@@ -23,6 +23,9 @@ struct Cli {
 enum Command {
     /// Show the state of every repository and the dependencies that do not fit
     Status {
+        /// Only list repositories with changed files, or not in sync with their remote
+        #[arg(short, long)]
+        pending: bool,
         /// Folder to look for repositories in
         #[arg(default_value = ".")]
         folder: PathBuf,
@@ -63,7 +66,7 @@ fn main() -> ExitCode {
 }
 
 fn run(command: Command) -> Result<ExitCode, Error> {
-    let (Command::Status { folder } | Command::Impact { folder, .. }) = &command;
+    let (Command::Status { folder, .. } | Command::Impact { folder, .. }) = &command;
     let fleet = Fleet::read(folder).map_err(|source| Error::Folder {
         folder: folder.clone(),
         source,
@@ -75,7 +78,7 @@ fn run(command: Command) -> Result<ExitCode, Error> {
         return Err(Error::NoRepository(folder.clone()));
     }
     let text = match command {
-        Command::Status { .. } => report::status(&fleet),
+        Command::Status { pending, .. } => report::status(&fleet, pending),
         Command::Impact { package, .. } => report::impact(&fleet, full_name(&fleet, &package)?),
     };
     match io::stdout().write_all(printable(&text).as_bytes()) {

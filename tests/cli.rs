@@ -143,6 +143,37 @@ fn status_shows_git_state_and_versions_that_do_not_fit() {
 }
 
 #[test]
+fn pending_leaves_out_what_is_clean_and_in_sync() {
+    let root = TempDir::new().unwrap();
+    let at = root.path();
+    let remotes = TempDir::new().unwrap();
+    for name in ["changed", "done", "local", "unpushed"] {
+        repo(at, name, &[]);
+        if name != "local" {
+            let remote = remotes.path().join(name);
+            let remote = remote.to_str().unwrap();
+            git(at, &["init", "-q", "--bare", remote]);
+            git(&at.join(name), &["remote", "add", "origin", remote]);
+            git(&at.join(name), &["push", "-q", "-u", "origin", "main"]);
+        }
+    }
+    fs::write(at.join("changed/new.txt"), "").unwrap();
+    git(
+        &at.join("unpushed"),
+        &["commit", "-q", "--allow-empty", "-m", "second"],
+    );
+
+    let shown = lines(&kervan(&["status", "--pending"], at));
+    assert_eq!(shown.len(), 4, "{shown:?}");
+    assert!(shown[1].starts_with("changed main 1 changed in sync "));
+    assert!(shown[2].starts_with("local main clean no upstream "));
+    assert!(shown[3].starts_with("unpushed main clean 1 to push "));
+
+    let done = kervan(&["status", "--pending"], &at.join("done"));
+    assert_eq!(lines(&done), ["Every repository is clean and in sync."]);
+}
+
+#[test]
 fn impact_orders_the_packages_that_a_change_reaches() {
     let root = fleet();
     let output = kervan(&["impact", "ui"], root.path());

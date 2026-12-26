@@ -8,7 +8,8 @@ use nodejs_semver::{Range, Version};
 use crate::repo::{Fleet, GitState, Package, Repo, Upstream};
 
 /// The `status` command: git state, versions and dependencies that do not fit.
-pub(crate) fn status(fleet: &Fleet) -> String {
+/// With `pending`, the first table leaves out what is clean and in sync.
+pub(crate) fn status(fleet: &Fleet, pending: bool) -> String {
     let mut rows = vec![
         [
             "REPOSITORY",
@@ -22,6 +23,9 @@ pub(crate) fn status(fleet: &Fleet) -> String {
         .to_vec(),
     ];
     for repo in &fleet.repos {
+        if pending && !repo.git.is_pending() {
+            continue;
+        }
         rows.push(vec![
             repo.name.clone(),
             repo.git.branch.clone(),
@@ -37,7 +41,11 @@ pub(crate) fn status(fleet: &Fleet) -> String {
             version(repo),
         ]);
     }
-    let mut out = table(&rows, "");
+    let mut out = if rows.len() > 1 {
+        table(&rows, "")
+    } else {
+        "Every repository is clean and in sync.\n".to_owned()
+    };
 
     let (misfits, local) = dependency_problems(fleet);
     if !misfits.is_empty() {

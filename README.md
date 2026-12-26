@@ -33,6 +33,8 @@ Ask for a version that is not the one in this folder:
   form  .  @acme/ui    ^0.1.0, here 0.2.0
 ```
 
+With many repositories, `kervan status --pending` (or `-p`) lists only those with changed files, or not in sync with their remote. The part about dependencies stays the same.
+
 `impact` shows what a change of one package reaches, also through other packages:
 
 ```console

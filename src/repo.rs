@@ -40,6 +40,17 @@ pub(crate) struct GitState {
     pub(crate) last_commit: Option<String>,
 }
 
+impl GitState {
+    /// Has work that is only here, or only on the remote.
+    pub(crate) fn is_pending(&self) -> bool {
+        let in_sync = Upstream::Tracked {
+            ahead: 0,
+            behind: 0,
+        };
+        self.changes > 0 || self.upstream != in_sync
+    }
+}
+
 #[derive(Debug, Default, PartialEq, Eq)]
 pub(crate) enum Upstream {
     #[default]
